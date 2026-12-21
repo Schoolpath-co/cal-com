@@ -7,6 +7,7 @@ import { seconds, ThrottlerModule } from "@nestjs/throttler";
 import { SentryGlobalFilter, SentryModule } from "@sentry/nestjs/setup";
 import { AppController } from "./app.controller";
 import appConfig from "@/config/app";
+import { buildBullRedisUrl } from "@/lib/redis-url";
 import { CustomThrottlerGuard } from "@/lib/throttler-guard";
 import { AppLoggerMiddleware } from "@/middleware/app.logger.middleware";
 import { RedirectsMiddleware } from "@/middleware/app.redirects.middleware";
@@ -35,7 +36,7 @@ import { VercelWebhookController } from "@/vercel-webhook.controller";
 
     RedisModule,
     BullModule.forRoot({
-      redis: `${process.env.REDIS_URL}${process.env.NODE_ENV === "production" ? "?tls=true" : ""}`,
+      redis: buildBullRedisUrl(process.env.REDIS_URL, process.env.NODE_ENV),
     }),
     ThrottlerModule.forRootAsync({
       imports: [RedisModule],

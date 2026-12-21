@@ -1,0 +1,11 @@
+{
+  "installCommand": "cd ../.. && yarn install --frozen-lockfile",
+  "buildCommand": "cd ../.. && yarn workspace @calcom/prisma prisma generate && yarn workspace @calcom/api-v2 run build:docker && yarn workspace @calcom/api-v2 run build",
+  "functions": {
+    "api/index.js": {
+      "maxDuration": 60,
+      "includeFiles": "dist/apps/api/v2/**"
+    }
+  },
+  "rewrites": [{ "source": "/(.*)", "destination": "/api" }]
+}
